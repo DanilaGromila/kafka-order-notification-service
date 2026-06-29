@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="002-create-notifications-table" author="melnik">
+        <sql>
+            CREATE TABLE notification_service.notifications (
+                id BIGSERIAL PRIMARY KEY,
+                order_id BIGINT NOT NULL,
+                customer_email VARCHAR(255) NOT NULL,
+                status VARCHAR(255) NOT NULL,
+                message VARCHAR(1000) NOT NULL,
+                created_at TIMESTAMP NOT NULL
+            )
+        </sql>
+    </changeSet>
+</databaseChangeLog>

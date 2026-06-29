@@ -1,0 +1,33 @@
+package by.melnik.notification_service.controller;
+
+import by.melnik.common.NotificationResponse;
+import by.melnik.notification_service.service.NotificationService;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api/notifications")
+@RequiredArgsConstructor
+@Tag(name = "Notifications", description = "Order notification endpoints")
+public class NotificationController {
+
+    private final NotificationService notificationService;
+
+    @Operation(summary = "Get all notifications")
+    @GetMapping
+    public List<NotificationResponse> findAll() {
+        return notificationService.findAll();
+    }
+
+    @Operation(summary = "Get notifications for order")
+    @GetMapping("/orders/{orderId}")
+    public List<NotificationResponse> findByOrderId(@PathVariable Long orderId) {
+        return notificationService.findByOrderId(orderId);
+    }
+}
